@@ -1,11 +1,9 @@
-# RAMN Traffic Observatory
+# RAMN Page Traffic Monitor
 
-A static GitHub Pages dashboard for inspecting a 30-day request-log export.
+A static GitHub Pages dashboard that counts JavaScript-enabled page loads in the current browser and keeps a rolling 30-day local history.
 
-## Use
-Open the published page and choose **Import request CSV**. Export request logs from your CDN or origin server and include a timestamp/date column. Optional columns: client IP and user-agent. A count/requests column can represent aggregated request totals; without it, each CSV row counts as one request.
+## Important limitations
 
-The dashboard keeps imported data in browser memory only. It does not upload the CSV. Bot detection is a user-agent heuristic, and the suspicious-source indicator is a coarse volume threshold—not proof of a DDoS attack.
+GitHub Pages does not expose raw HTTP request logs, visitor IP addresses, or server-side user-agent data to static page JavaScript. This project therefore counts only page loads that execute JavaScript, stores the count in that browser's local storage, and cannot aggregate visitors across devices or reliably classify bots. It is not a server request counter or DDoS detector.
 
-## Important limitation
-GitHub Pages is static hosting. It cannot observe requests sent to another website or securely hold a Cloudflare/API secret. Automatic live analytics require a server-side collector or provider analytics API; never put an API token in public JavaScript.
+For global analytics or raw request/bot telemetry, connect an external analytics provider or host/proxy the site behind a service that provides request logs.
